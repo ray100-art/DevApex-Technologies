@@ -1,6 +1,6 @@
 const tech = [
   "Next.js", "React", "TypeScript", "Spring Boot", "FastAPI", "Python", "PostgreSQL", "M-Pesa Daraja",
-  "Docker", "Android", "n8n", "WhatsApp Business API", "Power BI", "Llama via Groq", "Figma", "Microsoft 365", "MikroTik", "GitHub Actions",
+  "Docker", "Android", "Kotlin", "React Native", "LangGraph", "n8n", "WhatsApp Business API", "Power BI", "Groq LLMs", "Figma", "Microsoft 365", "MikroTik", "GitHub Actions",
 ];
 
 /** Endless strip of the technologies DevApex builds with (pauses on hover). */

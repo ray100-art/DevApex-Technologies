@@ -13,10 +13,11 @@ export const metadata: Metadata = {
 };
 
 const expertise = [
-  { area: "Backend & APIs", items: "Java, Spring Boot, Python, FastAPI, SQLAlchemy, Hibernate" },
-  { area: "Frontend & mobile", items: "React, TypeScript, Next.js, Tailwind CSS, TanStack Query, Android" },
-  { area: "Data", items: "PostgreSQL, MySQL, Flyway, Alembic, reporting and analytics" },
-  { area: "AI & ML", items: "LLM integration (Llama via Groq), structured outputs, computer vision, expert systems" },
+  { area: "Backend & APIs", items: "Java, Spring Boot, Python, FastAPI, Node.js, Express, SQLAlchemy, Hibernate" },
+  { area: "Frontend & mobile", items: "React, TypeScript, Next.js, Tailwind CSS, Kotlin with Jetpack Compose, React Native with Expo" },
+  { area: "Data", items: "PostgreSQL, MySQL, Supabase, Flyway, Alembic, reporting and analytics" },
+  { area: "AI & ML", items: "LLM apps on Claude, ChatGPT, Gemini and Groq, LangGraph agents, MCP tools, structured outputs, LightGBM" },
+  { area: "Automation", items: "n8n workflows, webhooks, Slack and Microsoft Teams alerts, scheduled jobs" },
   { area: "Payments", items: "M-Pesa Daraja: STK Push, idempotent callbacks, reconciliation" },
   { area: "Quality & DevOps", items: "JUnit, pytest, Playwright, Docker, Nginx, GitHub Actions, Linux" },
 ];
@@ -50,8 +51,8 @@ export default function AboutPage() {
               show working software every two weeks, and measure the result against goals agreed at the start.
             </p>
             <p>
-              We have already built {caseStudies.length} systems of our own, from smart parking with M-Pesa to a national
-              training registry and AI clinical decision support. You can{" "}
+              We have already built {caseStudies.length} systems of our own, from smart parking with M-Pesa and an Android
+              AI-agent app to support-desk automation and AI clinical decision support. You can{" "}
               <Link href="/work" className="font-medium text-brand underline">
                 inspect the work and the code
               </Link>{" "}
