@@ -14,6 +14,7 @@ import { CountUp } from "@/components/motion/count-up";
 import { ProcessTimeline } from "@/components/motion/process-timeline";
 import { Spotlight, SpotlightLink } from "@/components/motion/spotlight";
 import { WorkShowcase } from "@/components/motion/work-showcase";
+import { HeroField } from "@/components/motion/hero-field";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -38,7 +39,7 @@ export default function Home() {
     .map(({ slug, name, sector, kind, summary, stack, image, panel }) => ({ slug, name, sector, kind, summary, stack, image, panel }));
 
   const stats = [
-    { value: caseStudies.length, suffix: "", label: "Systems built and documented, with code you can inspect" },
+    { value: services.length, suffix: "", label: "Practices under one team that is accountable for all of it" },
     { value: 2, suffix: " wks", label: "Between demos of working software you can test" },
     { value: 1, suffix: " day", label: "To reply to every enquiry, with honest next steps" },
     { value: 100, suffix: "%", label: "Of the code, data and documentation owned by you" },
@@ -54,6 +55,7 @@ export default function Home() {
           <span />
         </div>
         <div aria-hidden className="grid-fade" />
+        <HeroField />
         <Spotlight />
 
         <Container className="relative grid gap-16 pb-20 pt-20 sm:pt-28 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-12">

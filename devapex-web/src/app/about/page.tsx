@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
-import { caseStudies, principles } from "@/lib/content";
+import { principles } from "@/lib/content";
 import { founder } from "@/lib/site";
 import { Container, Eyebrow, PageHero, SectionHeading } from "@/components/ui";
 import { CtaBand } from "@/components/cta-band";
@@ -51,7 +51,7 @@ export default function AboutPage() {
               show working software every two weeks, and measure the result against goals agreed at the start.
             </p>
             <p>
-              We have already built {caseStudies.length} systems of our own, from smart parking with M-Pesa and an Android
+              We already build and run products of our own, from smart parking with M-Pesa and an Android
               AI-agent app to support-desk automation and AI clinical decision support. You can{" "}
               <Link href="/work" className="font-medium text-brand underline">
                 inspect the work and the code

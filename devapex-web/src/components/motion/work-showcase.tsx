@@ -54,7 +54,7 @@ export function WorkShowcase({ projects }: { projects: ShowcaseProject[] }) {
           </div>
           <div className="mt-6 flex items-center gap-4">
             <span className="font-mono text-sm tabular-nums text-ink">
-              {pad(active + 1)} <span className="text-slate-400">/ {pad(n)}</span>
+              {pad(active + 1)}
             </span>
             <span className="relative h-px flex-1 bg-line">
               <span

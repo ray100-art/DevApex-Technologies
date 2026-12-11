@@ -204,6 +204,17 @@ html.lenis body {
     opacity: 1;
   }
 
+  /* WebGL point field behind the home hero: fades in once ready, soft top edge */
+  .hero-field {
+    opacity: 0;
+    transition: opacity 1.8s ease;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 45%);
+    mask-image: linear-gradient(to bottom, transparent, #000 45%);
+  }
+  .hero-field[data-ready] {
+    opacity: 1;
+  }
+
   /* 3D tilt toward the mouse (values set by SpotlightLink with tilt). Translate utilities use the
      separate `translate` property, so hover lifts still combine with this transform. */
   .tilt {
