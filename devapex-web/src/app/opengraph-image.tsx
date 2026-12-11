@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { SocialCard } from "@/lib/brand-image";
 
-export const alt = "DevApex Technologies: software, AI and IT systems for Kenyan organisations";
+export const alt = "DevApex Technologies: software, automation, data, security and IT for Kenyan organisations";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

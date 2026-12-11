@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { CaseStudy } from "@/lib/content";
+import { SpotlightLink } from "./motion/spotlight";
 
 const kindStyles: Record<CaseStudy["kind"], string> = {
   Product: "bg-emerald-50 text-emerald-700",
@@ -14,9 +14,9 @@ export function KindBadge({ kind }: { kind: CaseStudy["kind"] }) {
 
 export function ProjectCard({ project }: { project: CaseStudy }) {
   return (
-    <Link
+    <SpotlightLink
       href={`/work/${project.slug}`}
-      className="group flex flex-col rounded-xl border border-line bg-white p-7 transition-all hover:-translate-y-0.5 hover:border-brand hover:shadow-lg"
+      className="group flex h-full flex-col rounded-xl border border-line bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:shadow-xl hover:shadow-brand/10"
     >
       <div className="flex flex-wrap items-center gap-2">
         <span className="rounded-full bg-brand-soft px-3 py-1 text-xs font-medium text-brand">{project.sector}</span>
@@ -32,6 +32,6 @@ export function ProjectCard({ project }: { project: CaseStudy }) {
       <span className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-brand">
         Read case study <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" aria-hidden />
       </span>
-    </Link>
+    </SpotlightLink>
   );
 }

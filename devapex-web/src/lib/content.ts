@@ -2,7 +2,7 @@ export type Service = {
   slug: string;
   name: string;
   short: string;
-  icon: "code" | "brain" | "server" | "graduation";
+  icon: "code" | "wrench" | "workflow" | "brain" | "shield" | "server" | "palette" | "graduation";
   headline: string;
   intro: string;
   problems: string[];
@@ -10,108 +10,246 @@ export type Service = {
   packages: { name: string; price: string; summary: string; includes: string[] }[];
   stack: string[];
   faqs: { q: string; a: string }[];
+  /** Shown on the service page when some work is delivered with specialist partners. */
+  partnerNote?: string;
 };
 
-// Prices are starting points ("from") for planning conversations, not quotes.
+// Eight practice areas. Prices are starting points ("from") for planning
+// conversations, not quotes. Slugs of the original four services are unchanged.
 export const services: Service[] = [
   {
     slug: "software-development",
     name: "Software & Web Development",
-    short: "Custom web systems, mobile apps and websites built around how your organisation actually works.",
+    short: "Custom web systems, mobile apps, websites, ERP and POS, built around how your organisation actually works.",
     icon: "code",
     headline: "Systems that replace spreadsheets, paperwork and guesswork",
     intro:
-      "We design and build web platforms, mobile apps and business websites for Kenyan organisations. Every build starts from your real process, integrates M-Pesa where money moves, and is handed over with documentation and training.",
+      "We design and build web platforms, mobile apps, business websites and integrations for Kenyan organisations. Every build starts from your real process, integrates M-Pesa and KRA eTIMS where money moves, and is handed over with documentation and training.",
     problems: [
       "Records live in Excel files, notebooks and WhatsApp chats",
       "M-Pesa payments are matched to customers by hand at month end",
       "Off-the-shelf software forces you to change how you work",
-      "A previous developer disappeared and nobody can maintain the system",
+      "Your systems do not talk to each other, so staff type the same data twice",
     ],
     deliverables: [
       { title: "Custom web platforms", body: "Management systems, portals and dashboards with role-based access for your team." },
       { title: "Mobile apps", body: "Android and cross-platform apps for staff, members or customers, including offline use." },
-      { title: "Business websites", body: "Fast, search-friendly websites you can update yourself, with enquiry tracking." },
-      { title: "M-Pesa & payments", body: "Daraja STK Push, C2B and automatic reconciliation, plus card payments." },
+      { title: "Business websites & e-commerce", body: "Fast, search-friendly websites and online stores you can update yourself." },
+      { title: "M-Pesa, eTIMS & integrations", body: "Daraja STK Push and C2B, KRA eTIMS invoicing, bank and SMS APIs, and links between your existing systems." },
+      { title: "ERP & point of sale", body: "Setup and customisation of ERP (such as Odoo) and POS systems for stock, sales and accounts." },
+      { title: "USSD & SMS services", body: "USSD menus and bulk or two-way SMS for customers and members without smartphones." },
     ],
     packages: [
       { name: "Website", price: "From KES 60,000", summary: "A professional site that brings in enquiries.", includes: ["Up to 8 pages", "Mobile-first design", "Enquiry form and WhatsApp", "Basic SEO and analytics"] },
       { name: "Business system", price: "From KES 250,000", summary: "A custom system for one core process.", includes: ["Discovery workshop", "Web app with user roles", "M-Pesa integration", "Training and 30 days support"] },
       { name: "Platform", price: "Custom quote", summary: "Multi-module platforms and mobile apps.", includes: ["Product strategy", "Web and mobile apps", "Integrations and APIs", "Ongoing support plan"] },
     ],
-    stack: ["Java / Spring Boot", "Python / FastAPI", "React", "Next.js", "TypeScript", "PostgreSQL", "MySQL", "Android", "M-Pesa Daraja", "Docker"],
+    stack: ["Java / Spring Boot", "Python / FastAPI", "React", "Next.js", "TypeScript", "PostgreSQL", "MySQL", "Android", "M-Pesa Daraja", "KRA eTIMS", "Odoo", "Docker"],
     faqs: [
       { q: "Who owns the code?", a: "You do. On final payment, ownership of the custom code and your data transfers to you, as written in the contract." },
       { q: "How long does a typical system take?", a: "A focused business system usually takes 6 to 10 weeks from signed scope to launch. We agree a timeline after the discovery workshop." },
-      { q: "Can you take over an existing system?", a: "Yes. We start with a paid technical audit, then give you a written plan to stabilise, improve or replace it." },
+      { q: "Should we build custom software or buy an existing product?", a: "If a ready product fits most of your process, we will recommend it and set it up. We build custom only where it clearly pays off." },
+    ],
+  },
+  {
+    slug: "software-maintenance",
+    name: "Software Maintenance & Support",
+    short: "Monthly care for your websites and systems: fixes, updates, security patches, hosting and monitoring.",
+    icon: "wrench",
+    headline: "Keep your systems running long after launch day",
+    intro:
+      "Software needs looking after. We keep your websites and business systems secure, updated and online, fix problems within agreed response times, and take over systems whose original developer is no longer around.",
+    problems: [
+      "The developer who built your system has left and nobody can change it",
+      "Your website goes down and you only find out from customers",
+      "Small bugs pile up because every fix needs a new negotiation",
+      "Nobody has updated the software or its security in years",
+    ],
+    deliverables: [
+      { title: "Bug fixes & small changes", body: "A monthly allowance of support hours for fixes and improvements, with agreed response times." },
+      { title: "Updates & security patches", body: "Framework, plugin and server updates applied and tested, so known vulnerabilities are closed." },
+      { title: "Hosting & monitoring", body: "Reliable hosting, uptime checks, SSL renewal and daily backups, with alerts when something breaks." },
+      { title: "System takeover", body: "A technical audit of a system someone else built, then documentation and a plan to stabilise it." },
+    ],
+    packages: [
+      { name: "Website care", price: "From KES 5,000 / month", summary: "For business websites and small apps.", includes: ["Hosting and SSL", "Monthly updates", "Daily backups", "Uptime monitoring"] },
+      { name: "System support", price: "From KES 15,000 / month", summary: "For business systems your team relies on.", includes: ["Support hours each month", "Agreed response times", "Security patches", "Monthly health report"] },
+      { name: "Takeover audit", price: "From KES 20,000", summary: "For systems built by someone else.", includes: ["Code and server review", "Risk report", "Documentation", "Stabilisation plan"] },
+    ],
+    stack: ["Linux servers", "Docker", "GitHub Actions", "Uptime monitoring", "Automated backups", "Cloudflare", "Java", "Python", "PHP", "JavaScript"],
+    faqs: [
+      { q: "Can you support a system you did not build?", a: "Yes. We start with a takeover audit so we understand the code and the risks before committing to response times." },
+      { q: "What happens if we need more hours in a month?", a: "Extra work is quoted in writing before it starts, at the same hourly rate as your plan. No surprise invoices." },
+    ],
+  },
+  {
+    slug: "workflow-automation",
+    name: "Workflow Automation & Integration",
+    short: "Automate repetitive work: approvals, reports, invoices, WhatsApp chatbots and apps that talk to each other.",
+    icon: "workflow",
+    headline: "Let software do the repetitive work your team does every day",
+    intro:
+      "Copying data between systems, chasing approvals and building the same report every week costs hours. We map those tasks and automate them with reliable workflows, chatbots and integrations, so your team can focus on work that needs people.",
+    problems: [
+      "Staff copy data from emails and forms into spreadsheets by hand",
+      "Approvals stall in inboxes and WhatsApp groups",
+      "The same weekly report is rebuilt from scratch every time",
+      "Customers wait for answers to questions a chatbot could handle",
+    ],
+    deliverables: [
+      { title: "Workflow automation", body: "Automated steps between forms, email, spreadsheets, M-Pesa and your systems, with error alerts." },
+      { title: "WhatsApp & web chatbots", body: "Assistants that answer common questions, take orders or bookings, and hand over to a person when needed." },
+      { title: "Approvals & documents", body: "Digital approval flows, automatic invoices, receipts and letters generated from your data." },
+      { title: "Scheduled reports", body: "Reports and summaries compiled and sent automatically to the right people every day or week." },
+    ],
+    packages: [
+      { name: "Single workflow", price: "From KES 15,000", summary: "Automate one repetitive task end to end.", includes: ["Process mapping", "Automated workflow", "Error alerts", "Handover guide"] },
+      { name: "Chatbot", price: "From KES 35,000", summary: "A WhatsApp or website assistant.", includes: ["Conversation design", "FAQ and order handling", "Handover to staff", "30 days tuning"] },
+      { name: "Automation programme", price: "Custom quote", summary: "Automate several processes across teams.", includes: ["Automation audit", "Prioritised roadmap", "Integrations", "Monitoring and support"] },
+    ],
+    stack: ["n8n", "Zapier", "Power Automate", "WhatsApp Business API", "Google Apps Script", "Webhooks & REST APIs", "LLMs"],
+    faqs: [
+      { q: "Are there running costs after setup?", a: "Sometimes. Automation tools and the WhatsApp Business API can have monthly or per-message fees from the provider. We tell you these in the quote and choose the cheapest option that is reliable." },
+      { q: "What happens when an automation fails?", a: "Every workflow we build sends an alert when a step fails, and logs what happened so it can be fixed and rerun." },
     ],
   },
   {
     slug: "ai-data-solutions",
-    name: "AI & Data Solutions",
-    short: "Dashboards, analytics and practical AI that turn the data you already have into decisions.",
+    name: "Data & AI Solutions",
+    short: "Data pipelines, dashboards and practical AI that turn the data you already have into decisions.",
     icon: "brain",
     headline: "Turn the data you already collect into decisions you can defend",
     intro:
-      "Most organisations sit on years of records they never use. We clean and connect that data, build dashboards your managers will actually open, and apply AI only where it measurably saves time or money.",
+      "Most organisations sit on years of records they never use. We digitise and connect that data with reliable pipelines, build dashboards your managers will actually open, and apply AI only where it measurably saves time or money.",
     problems: [
       "Reports take days to compile and are out of date when they arrive",
       "Data sits in different systems that do not talk to each other",
+      "Years of records are still on paper files",
       "You suspect AI could help but do not know where to start safely",
-      "Decisions rely on instinct because the numbers are hard to trust",
     ],
     deliverables: [
+      { title: "Data pipelines", body: "Automated collection and cleaning from your systems, M-Pesa statements, spreadsheets and APIs." },
+      { title: "Data warehousing", body: "One organised store for data from all your systems, ready for reporting and analysis." },
       { title: "Dashboards & reporting", body: "Live dashboards for collections, sales, performance or operations, built on clean data." },
-      { title: "Data pipelines", body: "Automated collection and cleaning from your systems, M-Pesa statements and spreadsheets." },
-      { title: "Applied AI", body: "Document processing, prediction, computer vision and assistants, scoped to a measurable result." },
-      { title: "AI readiness review", body: "A short, practical assessment of where AI fits your organisation and where it does not." },
+      { title: "Applied AI", body: "Prediction, computer vision and assistants, scoped to a measurable result." },
+      { title: "Document AI", body: "Reading invoices, forms and IDs automatically so staff stop retyping them." },
+      { title: "Records digitisation", body: "Scanning and capturing paper records into a searchable, backed-up system." },
     ],
     packages: [
       { name: "Readiness review", price: "From KES 40,000", summary: "Know where data and AI can pay off.", includes: ["Stakeholder interviews", "Data audit", "Prioritised use cases", "Written roadmap"] },
-      { name: "Dashboard", price: "From KES 150,000", summary: "One reliable source of truth.", includes: ["Data cleaning and modelling", "Interactive dashboard", "Automated refresh", "Team training"] },
+      { name: "Dashboard", price: "From KES 150,000", summary: "One reliable source of truth.", includes: ["Data pipeline and cleaning", "Interactive dashboard", "Automated refresh", "Team training"] },
       { name: "AI solution", price: "Custom quote", summary: "A model or assistant in production.", includes: ["Proof of concept", "Accuracy evaluation", "Integration", "Monitoring"] },
     ],
-    stack: ["Python", "LLMs (Llama via Groq)", "Structured AI outputs", "Computer vision", "pandas", "scikit-learn", "PostgreSQL", "Power BI"],
+    stack: ["Python", "pandas", "SQL", "PostgreSQL", "Power BI", "LLMs (Llama via Groq)", "Structured AI outputs", "Computer vision", "scikit-learn", "OCR"],
     faqs: [
       { q: "Do we need a lot of data to use AI?", a: "Not always. The readiness review tells you honestly whether your data is enough, and what to start collecting if it is not." },
       { q: "Is our data safe with you?", a: "We sign a data processing agreement, follow Kenya's Data Protection Act 2019, and only access the data a project needs." },
     ],
   },
   {
+    slug: "cybersecurity",
+    name: "Cybersecurity & Data Protection",
+    short: "Security assessments, Data Protection Act compliance, staff awareness training, backup and incident response.",
+    icon: "shield",
+    headline: "Protect your systems, your data and your reputation",
+    intro:
+      "Kenyan organisations face phishing, ransomware and M-Pesa fraud, and the Data Protection Act 2019 now carries real penalties. We find your weak points, fix the important ones first, help you comply with the law, and train your staff to spot attacks.",
+    problems: [
+      "Staff share passwords and nobody controls who can access what",
+      "You are not sure whether you must register with the Data Commissioner",
+      "There is no plan for what to do if you are hacked or lose data",
+      "Phishing emails and fake M-Pesa messages keep reaching your team",
+    ],
+    deliverables: [
+      { title: "Security assessment", body: "A review of your devices, network, accounts, websites and systems, with risks ranked by priority." },
+      { title: "Vulnerability testing", body: "Scanning and penetration testing of your websites, apps and networks, with a fix list." },
+      { title: "Data Protection compliance", body: "Help with Data Commissioner registration, impact assessments, privacy notices and data policies." },
+      { title: "Security awareness training", body: "Practical sessions and phishing simulations that teach staff how attacks really look." },
+      { title: "Backup & recovery", body: "Tested backups and a recovery plan so an attack or failure does not stop your work." },
+      { title: "Incident response", body: "Help to contain an attack, recover systems and meet the legal duty to report data breaches." },
+    ],
+    packages: [
+      { name: "Security health check", price: "From KES 20,000", summary: "Find your biggest risks quickly.", includes: ["Accounts and access review", "Device and network check", "Backup review", "Prioritised fix list"] },
+      { name: "Data Protection compliance", price: "From KES 35,000", summary: "Meet the Data Protection Act 2019.", includes: ["Registration support", "Data inventory", "Policies and notices", "Staff briefing"] },
+      { name: "Penetration test", price: "Custom quote", summary: "In-depth testing of an app or network.", includes: ["Agreed scope and rules", "Testing and evidence", "Report with fixes", "Retest after fixes"] },
+    ],
+    stack: ["OWASP testing guides", "Nmap", "Burp Suite", "Microsoft 365 security", "Google Workspace security", "Firewalls", "Endpoint protection", "Encrypted backups"],
+    faqs: [
+      { q: "Do we have to register with the Office of the Data Protection Commissioner?", a: "Most organisations that handle personal data above certain thresholds must register. We check your situation and handle the paperwork. Government fees are billed separately." },
+      { q: "Will testing disrupt our systems?", a: "Testing follows written rules agreed with you in advance, and risky tests are scheduled outside working hours." },
+    ],
+    partnerNote: "Specialist work such as certified penetration testing is delivered with vetted security partners, with DevApex as your single point of contact.",
+  },
+  {
     slug: "it-support-networking",
-    name: "IT Support & Networking",
-    short: "Reliable networks, devices, cloud and security, with a support line that answers.",
+    name: "Cloud & IT Infrastructure",
+    short: "Networks, cloud, email, devices, CCTV and IT support, with a support line that answers.",
     icon: "server",
     headline: "IT that stays up, so your team can get on with their work",
     intro:
-      "We set up and look after the networks, devices, email and cloud services your organisation depends on. Clear monthly plans, documented systems and a named contact replace the scramble every time something breaks.",
+      "We set up and look after the networks, cloud services, email, devices and security cameras your organisation depends on. Clear monthly plans, documented systems and a named contact replace the scramble every time something breaks.",
     problems: [
       "The internet or network goes down and nobody knows why",
-      "Staff share passwords and nobody controls who has access to what",
+      "Files live on one computer, with no cloud copy or remote access",
       "There is no backup, or nobody has tested the backup",
       "Every IT problem means calling a different person",
     ],
     deliverables: [
       { title: "Network setup", body: "Structured cabling, Wi-Fi, firewalls and secure remote access for offices and schools." },
       { title: "Cloud & email", body: "Google Workspace or Microsoft 365 setup, migration and administration." },
-      { title: "Security & backup", body: "Access control, antivirus, tested backups and basic security training for staff." },
+      { title: "Cloud hosting & DevOps", body: "Moving systems to the cloud, hosting, automated deployments and cost control." },
+      { title: "CCTV & access control", body: "Cameras, door access and biometric attendance, installed and supported." },
       { title: "Managed support", body: "Monthly support plans with response times, maintenance visits and an asset register." },
+      { title: "Hardware sourcing", body: "Laptops, servers and network equipment specified, sourced and set up." },
     ],
     packages: [
-      { name: "IT health check", price: "From KES 15,000", summary: "Find the risks before they cost you.", includes: ["Network and device review", "Backup and security check", "Written findings", "Prioritised fixes"] },
+      { name: "IT health check", price: "From KES 15,000", summary: "Find the risks before they cost you.", includes: ["Network and device review", "Backup check", "Written findings", "Prioritised fixes"] },
       { name: "Managed support", price: "From KES 20,000 / month", summary: "A dependable IT department on call.", includes: ["Remote and on-site support", "Agreed response times", "Monthly maintenance", "Asset register"] },
-      { name: "Office setup", price: "Custom quote", summary: "New office or full network upgrade.", includes: ["Site survey", "Equipment sourcing", "Installation", "Documentation"] },
+      { name: "Office setup", price: "Custom quote", summary: "New office, network upgrade or cloud move.", includes: ["Site survey", "Equipment sourcing", "Installation", "Documentation"] },
     ],
-    stack: ["Cisco / MikroTik", "Ubiquiti", "Microsoft 365", "Google Workspace", "Linux", "Windows Server"],
+    stack: ["Cisco / MikroTik", "Ubiquiti", "Microsoft 365", "Google Workspace", "AWS / Azure", "Docker", "Linux", "Windows Server", "Hikvision CCTV"],
     faqs: [
       { q: "Do you support organisations outside Nairobi?", a: "Remote support works anywhere. On-site visits outside Nairobi are planned in advance and billed for travel." },
       { q: "Can you work with our existing equipment?", a: "Usually yes. The health check tells you what to keep, what to fix and what to replace." },
     ],
   },
   {
+    slug: "creative-digital",
+    name: "Creative & Digital Marketing",
+    short: "Branding, graphic design, UI/UX, motion graphics, SEO and social media management.",
+    icon: "palette",
+    headline: "Look as professional as the work you do",
+    intro:
+      "Good design builds trust before anyone reads a word. We create brands, graphics, product designs and videos, then help you reach customers with search, social media and campaigns that are measured, not guessed.",
+    problems: [
+      "Your logo and materials look different everywhere they appear",
+      "Social media pages are inactive or posted to without a plan",
+      "Customers cannot find you on Google",
+      "Your app or website works, but people find it confusing to use",
+    ],
+    deliverables: [
+      { title: "Branding & identity", body: "Logos, colours, typography and brand guidelines that work on screen and in print." },
+      { title: "Graphic design", body: "Social media graphics, posters, flyers, company profiles, reports and presentations." },
+      { title: "UI/UX design", body: "Research, wireframes and clickable designs for websites and apps, tested with real users." },
+      { title: "Motion graphics & video", body: "Animated explainers, product demos and short videos for social media." },
+      { title: "SEO & digital marketing", body: "Google Business Profile, search optimisation and paid campaigns with clear reporting." },
+      { title: "Social media management", body: "Content calendars, posting, community replies and monthly performance reports." },
+    ],
+    packages: [
+      { name: "Logo & brand starter", price: "From KES 8,000", summary: "A professional identity to start with.", includes: ["Logo concepts", "Colour palette and fonts", "Social media kit", "Source files"] },
+      { name: "Social media management", price: "From KES 15,000 / month", summary: "Consistent, planned posting.", includes: ["Monthly content calendar", "Designed posts", "Community replies", "Monthly report"] },
+      { name: "Brand & campaign", price: "Custom quote", summary: "Full identity, website design or campaign.", includes: ["Brand strategy", "Design system", "Campaign assets", "Performance tracking"] },
+    ],
+    stack: ["Figma", "Adobe Illustrator", "Adobe Photoshop", "Canva", "After Effects", "Google Analytics", "Google Business Profile", "Meta Business Suite"],
+    faqs: [
+      { q: "Do we own the designs?", a: "Yes. On final payment you receive the source files and full rights to use the designs." },
+      { q: "How many revisions are included?", a: "Each package includes two rounds of revisions. The number is written in the quote so there are no surprises." },
+    ],
+  },
+  {
     slug: "training-consultancy",
     name: "Training & Consultancy",
-    short: "Practical digital skills for your team and clear advice before you invest in technology.",
+    short: "Practical digital skills for your team, IT audits and independent advice before you invest in technology.",
     icon: "graduation",
     headline: "Make better technology decisions, and give your team the skills to use them",
     intro:
@@ -126,7 +264,9 @@ export const services: Service[] = [
       { title: "Team training", body: "Hands-on sessions on your systems, Excel and data skills, cybersecurity awareness and AI tools." },
       { title: "Public workshops", body: "Short practical courses for professionals, online or in Nairobi." },
       { title: "Technology advisory", body: "Independent advice on vendor selection, project scoping and digital strategy." },
+      { title: "IT audits", body: "An independent review of your systems, spending and risks, with a written improvement plan." },
       { title: "Project oversight", body: "We sit on your side of the table during a vendor-led project to protect scope and quality." },
+      { title: "Internships & bootcamps", body: "Structured, hands-on programmes that prepare young people for technology careers." },
     ],
     packages: [
       { name: "Workshop seat", price: "From KES 5,000", summary: "Practical skills in a half-day or one-day session.", includes: ["Hands-on exercises", "Course materials", "Certificate of attendance"] },
