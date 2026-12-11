@@ -5,6 +5,7 @@ import { site, whatsappLink } from "@/lib/site";
 import { Container } from "./ui";
 import { Logo } from "./logo";
 import { CurrentYear } from "./current-year";
+import { EmailText } from "./email-text";
 
 export function Footer() {
   return (
@@ -48,7 +49,7 @@ export function Footer() {
             </li>
             <li className="flex items-start gap-2">
               <Mail size={16} className="mt-0.5 shrink-0 text-accent" aria-hidden />
-              <a href={`mailto:${site.email}`} className="hover:text-white">{site.email}</a>
+              <a href={`mailto:${site.email}`} className="min-w-0 [overflow-wrap:anywhere] hover:text-white"><EmailText email={site.email} /></a>
             </li>
             <li className="flex items-start gap-2">
               <MapPin size={16} className="mt-0.5 shrink-0 text-accent" aria-hidden />

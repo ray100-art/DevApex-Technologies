@@ -42,7 +42,7 @@ normally scores higher. Re-run Lighthouse against the live URL after launch.
 
 ## Before launch (owner actions)
 
-- [ ] Company email on the real domain (site shows `hello@devapex.co.ke`)
+- [x] Company email set: `devapextechnologies@gmail.com` (optional later: an address on the company domain)
 - [ ] Logo designed; replace the placeholder mark in `logo.tsx`, `icon.svg`, `brand-image.tsx`
 - [ ] KRA eTIMS registration: the site promises eTIMS invoices
 - [ ] Advocate review of `/privacy` and `/terms`
