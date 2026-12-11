@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ExternalLink, Info } from "lucide-react";
+import { ArrowLeft, ExternalLink, Info, Lock } from "lucide-react";
 import { caseStudies, getCaseStudy, getService } from "@/lib/content";
 import { Container, Eyebrow } from "@/components/ui";
-import { KindBadge, ProjectCard } from "@/components/project-card";
+import { KindBadge, ProjectCard, ProjectVisual } from "@/components/project-card";
 import { CtaBand } from "@/components/cta-band";
 
 export function generateStaticParams() {
@@ -71,6 +71,11 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
               ))}
             </div>
           )}
+          {(study.image || study.panel) && (
+            <div className="rise-soft mt-12 overflow-hidden rounded-2xl border border-line bg-white shadow-2xl shadow-brand/10">
+              <ProjectVisual project={study} variant="page" priority sizes="(min-width: 1280px) 1152px, 100vw" />
+            </div>
+          )}
         </Container>
       </section>
 
@@ -97,6 +102,15 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
               <dt className="text-muted">Built by</dt>
               <dd className="mt-1 font-medium text-ink">DevApex Technologies (in-house)</dd>
             </div>
+            {study.privateSource && (
+              <div>
+                <dt className="text-muted">Source code</dt>
+                <dd className="mt-1 flex items-start gap-1.5 font-medium text-ink">
+                  <Lock size={14} className="mt-0.5 shrink-0 text-muted" aria-hidden />
+                  Private, walked through on request
+                </dd>
+              </div>
+            )}
             <div>
               <dt className="text-muted">Relevant services</dt>
               <dd className="mt-1 space-y-1">

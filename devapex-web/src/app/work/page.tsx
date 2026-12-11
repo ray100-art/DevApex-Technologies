@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/work" },
   title: "Work",
   description:
-    "Systems built by DevApex Technologies: smart parking with M-Pesa, a national training registry, AI clinical decision support, e-commerce and school management.",
+    "Systems built by DevApex Technologies: smart parking and online stores with M-Pesa, AI clinical decision support, support-desk automation on n8n, an Android AI-agent app, a hotel booking platform and a national training registry.",
 };
 
 export default function WorkPage() {
@@ -19,10 +19,11 @@ export default function WorkPage() {
       <PageHero
         eyebrow="Work"
         title="Systems we have designed and built"
-        intro="Each project below is our own work, with the source code open for you to inspect and a live demo where one exists. They are products and prototypes we built to solve real Kenyan problems, not client logos borrowed for show."
+        intro="Each project below is our own work: web platforms, mobile apps, AI tools and automations, most of them live for you to try and with source code open to inspect. They are products we built to solve real Kenyan problems, not client logos borrowed for show."
       />
       <section className="py-20">
         <Container>
+          <h2 className="sr-only">All projects</h2>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {caseStudies.map((c) => (
               <ProjectCard key={c.slug} project={c} />

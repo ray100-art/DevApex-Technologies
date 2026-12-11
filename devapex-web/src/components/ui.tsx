@@ -1,15 +1,15 @@
 import Link from "next/link";
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps, CSSProperties, ReactNode } from "react";
 
 export function Container({ className = "", ...props }: ComponentProps<"div">) {
   return <div className={`mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 ${className}`} {...props} />;
 }
 
 const buttonStyles = {
-  primary: "bg-brand text-white hover:bg-brand-dark",
+  primary: "btn-shine bg-brand text-white shadow-lg shadow-brand/20 hover:bg-brand-dark",
   secondary: "border border-line bg-white text-ink hover:border-brand hover:text-brand",
-  light: "bg-white text-ink hover:bg-brand-soft",
-  ghostLight: "border border-white/30 text-white hover:bg-white/10",
+  light: "btn-shine bg-white text-ink shadow-lg shadow-black/20 hover:bg-brand-soft",
+  ghostLight: "border border-white/25 bg-white/5 text-white backdrop-blur hover:border-white/50 hover:bg-white/10",
 };
 
 type ButtonProps = {
@@ -21,7 +21,7 @@ type ButtonProps = {
 };
 
 export function Button({ href, variant = "primary", children, className = "", external }: ButtonProps) {
-  const cls = `inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition-colors ${buttonStyles[variant]} ${className}`;
+  const cls = `inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition-all duration-300 active:scale-[0.98] ${buttonStyles[variant]} ${className}`;
   if (external) {
     return (
       <a href={href} className={cls} target="_blank" rel="noopener noreferrer">
@@ -70,12 +70,26 @@ export function SectionHeading({
 
 export function PageHero({ eyebrow, title, intro, children }: { eyebrow: string; title: string; intro: string; children?: ReactNode }) {
   return (
-    <section className="border-b border-line bg-surface">
-      <Container className="py-16 sm:py-20">
-        <Eyebrow>{eyebrow}</Eyebrow>
-        <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight text-ink sm:text-5xl">{title}</h1>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{intro}</p>
-        {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
+    <section className="relative overflow-hidden border-b border-line bg-surface">
+      <div aria-hidden className="aurora opacity-25">
+        <span />
+        <span />
+      </div>
+      <Container className="relative py-16 sm:py-20">
+        <div className="rise">
+          <Eyebrow>{eyebrow}</Eyebrow>
+        </div>
+        <h1 className="rise-soft mt-3 max-w-3xl text-4xl font-semibold tracking-tight text-ink sm:text-5xl" style={{ "--d": "0.08s" } as CSSProperties}>
+          {title}
+        </h1>
+        <p className="rise-soft mt-5 max-w-2xl text-lg leading-relaxed text-muted" style={{ "--d": "0.16s" } as CSSProperties}>
+          {intro}
+        </p>
+        {children && (
+          <div className="rise mt-8 flex flex-wrap gap-3" style={{ "--d": "0.24s" } as CSSProperties}>
+            {children}
+          </div>
+        )}
       </Container>
     </section>
   );

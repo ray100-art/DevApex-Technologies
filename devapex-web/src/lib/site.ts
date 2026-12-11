@@ -3,12 +3,12 @@
 export const site = {
   name: "DevApex Technologies",
   shortName: "DevApex",
-  tagline: "Software, AI and IT systems for growing Kenyan organisations",
+  tagline: "Software, automation, data, security and IT for growing Kenyan organisations",
   description:
-    "DevApex Technologies builds custom software, AI and data systems, and reliable IT infrastructure for Kenyan businesses, with M-Pesa built in and local support you can reach.",
+    "DevApex Technologies builds and looks after custom software, automation, data and AI, cybersecurity, cloud and IT, and design for Kenyan organisations, with M-Pesa built in and local support you can reach.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   location: "Nairobi, Kenya",
-  email: "hello@devapex.co.ke", // TODO: confirm domain and mailbox
+  email: "devapextechnologies@gmail.com", // move to an address on the company domain once one is registered
   phone: "+254 110 908 913", // founder's number until a dedicated business line exists
   whatsapp: "254110908913",
   hours: "Mon to Fri, 8:00 to 18:00 EAT",

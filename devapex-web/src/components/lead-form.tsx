@@ -7,7 +7,8 @@ import { CheckCircle2, Loader2 } from "lucide-react";
 import { submitLead, type LeadFormState } from "@/lib/leads";
 import { whatsappLink } from "@/lib/site";
 
-const budgets = ["Under KES 100,000", "KES 100,000 to 300,000", "KES 300,000 to 750,000", "KES 750,000 to 1.5M", "Above KES 1.5M", "Not sure yet"];
+// Includes small ranges and a monthly option: several services start at a few thousand shillings or are billed monthly.
+const budgets = ["Under KES 25,000", "KES 25,000 to 100,000", "KES 100,000 to 300,000", "KES 300,000 to 750,000", "KES 750,000 to 1.5M", "Above KES 1.5M", "Monthly plan", "Not sure yet"];
 const timelines = ["As soon as possible", "Within 1 month", "1 to 3 months", "3 to 6 months", "Just exploring"];
 
 const inputCls =

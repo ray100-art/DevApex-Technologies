@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CheckCircle2, XCircle } from "lucide-react";
+import { CheckCircle2, Handshake, XCircle } from "lucide-react";
 import { caseStudies, getService, services } from "@/lib/content";
 import { Button, Container, PageHero, SectionHeading } from "@/components/ui";
 import { CtaBand } from "@/components/cta-band";
@@ -58,6 +58,12 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
               </div>
             ))}
           </div>
+          {service.partnerNote && (
+            <p className="mt-8 flex gap-3 rounded-xl border border-brand/20 bg-brand-soft/60 p-5 text-sm leading-relaxed text-ink-soft">
+              <Handshake size={20} className="mt-0.5 shrink-0 text-brand" aria-hidden />
+              {service.partnerNote}
+            </p>
+          )}
         </Container>
       </section>
 

@@ -2,11 +2,13 @@
 
 @theme inline {
   --font-sans: var(--font-geist-sans);
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Brand */
   --color-ink: #0b1b33;
   --color-ink-soft: #1d2f4d;
+  --color-ink-deep: #071223;
   --color-brand: #0b62c4;
   --color-brand-dark: #094e9c;
   --color-brand-soft: #e7f0fc;
@@ -14,6 +16,7 @@
   --color-muted: #5b6b82;
   --color-line: #e3e8ef;
   --color-surface: #f6f8fb;
+  --color-mpesa: #22c55e;
 }
 
 html {
@@ -34,6 +37,240 @@ body {
   outline-offset: 2px;
 }
 
+/* ---------- Lenis smooth scroll (rules from lenis/dist/lenis.css) ---------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+@layer components {
+  /* ---------- Aurora: slow drifting colour fields (Stripe-style living background) ---------- */
+  .aurora {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .aurora span {
+    position: absolute;
+    border-radius: 9999px;
+    will-change: transform;
+    animation: aurora-drift 18s ease-in-out infinite alternate;
+  }
+  .aurora span:nth-child(1) {
+    width: 46rem;
+    height: 46rem;
+    top: -22rem;
+    right: -12rem;
+    background: radial-gradient(closest-side, rgb(11 98 196 / 0.55), transparent);
+  }
+  .aurora span:nth-child(2) {
+    width: 38rem;
+    height: 38rem;
+    bottom: -20rem;
+    left: -10rem;
+    background: radial-gradient(closest-side, rgb(20 184 166 / 0.35), transparent);
+    animation-duration: 22s;
+    animation-delay: -6s;
+  }
+  .aurora span:nth-child(3) {
+    width: 30rem;
+    height: 30rem;
+    top: 20%;
+    left: 38%;
+    background: radial-gradient(closest-side, rgb(99 102 241 / 0.28), transparent);
+    animation-duration: 26s;
+    animation-delay: -12s;
+  }
+
+  /* Fading grid behind dark heroes */
+  .grid-fade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 30%, transparent 75%);
+  }
+
+  /* Cursor spotlight (position set by <Spotlight />) */
+  .spotlight {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(600px circle at var(--x, 50%) var(--y, 30%), rgb(56 189 248 / 0.12), transparent 45%);
+    transition: opacity 0.4s;
+  }
+
+  /* ---------- Entrance animation for above-the-fold content (no JS needed) ---------- */
+  .rise {
+    animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--d, 0s);
+  }
+  /* For the headline and intro: visible from the first frame (keeps LCP fast), only moves and sharpens. */
+  .rise-soft {
+    animation: rise-soft 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--d, 0s);
+  }
+
+  /* Gradient text with a slow shimmer */
+  .text-gradient {
+    background: linear-gradient(100deg, #5eead4 0%, #60a5fa 35%, #a5b4fc 60%, #5eead4 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 8s linear infinite;
+  }
+
+  /* ---------- Buttons: light sweep on hover ---------- */
+  .btn-shine {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .btn-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.45) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn-shine:hover::after {
+    transform: translateX(120%);
+  }
+
+  /* ---------- Marquee (logo/tech strip) ---------- */
+  .marquee {
+    mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 40s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* ---------- Spotlight cards (Linear/Vercel-style glow that follows the cursor) ---------- */
+  .glow-card {
+    position: relative;
+    isolation: isolate;
+  }
+  .glow-card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), var(--color-brand), var(--color-accent) 25%, transparent 60%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .glow-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(360px circle at var(--x, 50%) var(--y, 50%), rgb(11 98 196 / 0.07), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .glow-card:hover::before,
+  .glow-card:hover::after,
+  .glow-card:focus-visible::before {
+    opacity: 1;
+  }
+
+  /* WebGL point field behind the home hero: fades in once ready, soft top edge */
+  .hero-field {
+    opacity: 0;
+    transition: opacity 1.8s ease;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 45%);
+    mask-image: linear-gradient(to bottom, transparent, #000 45%);
+  }
+  .hero-field[data-ready] {
+    opacity: 1;
+  }
+
+  /* 3D tilt toward the mouse (values set by SpotlightLink with tilt). Translate utilities use the
+     separate `translate` property, so hover lifts still combine with this transform. */
+  .tilt {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  }
+
+  /* Soft pulsing ring (live indicators, WhatsApp button) */
+  .pulse-ring::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    animation: pulse-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    z-index: -1;
+  }
+}
+
+@keyframes aurora-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-6%, 8%, 0) scale(1.12); }
+  100% { transform: translate3d(8%, -4%, 0) scale(0.94); }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes rise-soft {
+  from {
+    transform: translateY(14px);
+    filter: blur(5px);
+  }
+  to {
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes shimmer {
+  to { background-position: -200% center; }
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -44,5 +281,11 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .tilt {
+    transform: none;
   }
 }

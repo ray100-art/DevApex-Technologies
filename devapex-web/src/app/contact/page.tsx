@@ -3,6 +3,7 @@ import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { site, whatsappLink } from "@/lib/site";
 import { Container, PageHero } from "@/components/ui";
 import { LeadForm } from "@/components/lead-form";
+import { EmailText } from "@/components/email-text";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 const channels = [
   { icon: MessageCircle, label: "WhatsApp", value: "Chat with us", href: whatsappLink(), external: true },
   { icon: Phone, label: "Phone", value: site.phone, href: `tel:${site.phone.replace(/\s/g, "")}` },
-  { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
+  { icon: Mail, label: "Email", value: <EmailText email={site.email} />, href: `mailto:${site.email}` },
   { icon: MapPin, label: "Location", value: site.location },
   { icon: Clock, label: "Hours", value: site.hours },
 ];
@@ -31,12 +32,12 @@ export default function ContactPage() {
           {channels.map(({ icon: Icon, label, value, href, external }) => (
             <li key={label} className="flex gap-4 rounded-xl border border-line p-5">
               <Icon size={20} className="mt-0.5 shrink-0 text-brand" aria-hidden />
-              <div>
+              <div className="min-w-0">
                 <p className="text-sm text-muted">{label}</p>
                 {href ? (
                   <a
                     href={href}
-                    className="font-medium text-ink hover:text-brand"
+                    className="font-medium text-ink [overflow-wrap:anywhere] hover:text-brand"
                     {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   >
                     {value}
