@@ -5,7 +5,6 @@ import { caseStudies, industries, principles, process, services } from "@/lib/co
 import { whatsappLink } from "@/lib/site";
 import { Button, Container, Eyebrow, SectionHeading } from "@/components/ui";
 import { ServiceIcon } from "@/components/service-icon";
-import { ProjectCard } from "@/components/project-card";
 import { CtaBand } from "@/components/cta-band";
 import { TechMarquee } from "@/components/tech-marquee";
 import { HeroPreview } from "@/components/motion/hero-preview";
@@ -14,6 +13,7 @@ import { ScrollText } from "@/components/motion/scroll-text";
 import { CountUp } from "@/components/motion/count-up";
 import { ProcessTimeline } from "@/components/motion/process-timeline";
 import { Spotlight, SpotlightLink } from "@/components/motion/spotlight";
+import { WorkShowcase } from "@/components/motion/work-showcase";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -33,7 +33,9 @@ const guarantees = [
 ];
 
 export default function Home() {
-  const featured = caseStudies.filter((c) => c.featured);
+  const featured = caseStudies
+    .filter((c) => c.featured)
+    .map(({ slug, name, sector, kind, summary, stack, image, panel }) => ({ slug, name, sector, kind, summary, stack, image, panel }));
 
   const stats = [
     { value: caseStudies.length, suffix: "", label: "Systems built and documented, with code you can inspect" },
@@ -159,6 +161,7 @@ export default function Home() {
             {services.map((s, i) => (
               <StaggerItem key={s.slug}>
                 <SpotlightLink
+                  tilt
                   href={`/services/${s.slug}`}
                   className="group flex h-full flex-col rounded-2xl border border-line bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:shadow-xl hover:shadow-brand/10"
                 >
@@ -210,19 +213,13 @@ export default function Home() {
             <SectionHeading
               eyebrow="Featured work"
               title="Proof, not promises"
-              intro="Systems we have built for real Kenyan problems, with source code you can inspect and live demos where available."
+              intro="Systems we have built for real Kenyan problems: live products you can try, with source code you can inspect."
             />
             <Button href="/work" variant="secondary" className="shrink-0">
               All work <ArrowRight size={16} aria-hidden />
             </Button>
           </Reveal>
-          <Stagger className="mt-12 grid gap-6 lg:grid-cols-3">
-            {featured.map((c) => (
-              <StaggerItem key={c.slug}>
-                <ProjectCard project={c} />
-              </StaggerItem>
-            ))}
-          </Stagger>
+          <WorkShowcase projects={featured} />
         </Container>
       </section>
 

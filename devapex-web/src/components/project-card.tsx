@@ -25,7 +25,7 @@ export function ProjectVisual({
   sizes,
   variant = "card",
 }: {
-  project: CaseStudy;
+  project: Pick<CaseStudy, "image" | "panel">;
   priority?: boolean;
   sizes: string;
   variant?: "card" | "page";
@@ -78,6 +78,7 @@ export function ProjectCard({ project }: { project: CaseStudy }) {
   const hasVisual = Boolean(project.image || project.panel);
   return (
     <SpotlightLink
+      tilt
       href={`/work/${project.slug}`}
       className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:shadow-xl hover:shadow-brand/10"
     >

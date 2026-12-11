@@ -204,6 +204,12 @@ html.lenis body {
     opacity: 1;
   }
 
+  /* 3D tilt toward the mouse (values set by SpotlightLink with tilt). Translate utilities use the
+     separate `translate` property, so hover lifts still combine with this transform. */
+  .tilt {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  }
+
   /* Soft pulsing ring (live indicators, WhatsApp button) */
   .pulse-ring::before {
     content: "";
@@ -267,5 +273,8 @@ html.lenis body {
   }
   .marquee-track {
     animation: none;
+  }
+  .tilt {
+    transform: none;
   }
 }
