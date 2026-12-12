@@ -308,7 +308,7 @@ export type CaseStudy = {
 
 // Self-initiated products built in-house by the DevApex founder. Every claim here
 // is backed by the source code or the live system; nothing is presented as client work.
-const gh = (repo: string) => `https://github.com/ray100-art/${repo}`;
+const gh = (repo: string) => `https://github.com/briandungu/${repo}`;
 
 export const caseStudies: CaseStudy[] = [
   {
@@ -419,7 +419,7 @@ export const caseStudies: CaseStudy[] = [
     stack: ["n8n", "PostgreSQL", "PL/pgSQL", "JavaScript", "Docker Compose", "GitHub Actions", "Slack", "Microsoft Teams"],
     services: ["workflow-automation", "software-development"],
     links: [
-      { label: "Try the demo", href: "https://ray100-art.github.io/work/ticket-operations/#demo" },
+      { label: "Try the demo", href: "https://briandungu.github.io/work/ticket-operations/#demo" },
       { label: "Source code", href: gh("n8n-ticket-operations") },
     ],
     image: {

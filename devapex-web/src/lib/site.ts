@@ -12,7 +12,7 @@ export const site = {
   phone: "+254 110 908 913", // founder's number until a dedicated business line exists
   whatsapp: "254110908913",
   hours: "Mon to Fri, 8:00 to 18:00 EAT",
-  github: "https://github.com/ray100-art",
+  github: "https://github.com/briandungu",
 };
 
 export const founder = {
@@ -20,8 +20,8 @@ export const founder = {
   role: "Founder & Lead Engineer",
   education: "BSc Computer Science, Chuka University",
   linkedin: "https://www.linkedin.com/in/brian-ndung-u-7a0a31345/",
-  github: "https://github.com/ray100-art",
-  portfolio: "https://ray100-art.github.io",
+  github: "https://github.com/briandungu",
+  portfolio: "https://briandungu.github.io",
 };
 
 export const whatsappLink = (text = "Hello DevApex, I'd like to discuss a project.") =>
