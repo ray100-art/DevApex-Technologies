@@ -20,6 +20,8 @@ jobs:
           cache-dependency-path: devapex-web/package-lock.json
       - run: npm ci
       - run: npm run lint
+      # Next.js generates the PageProps and LayoutProps types; a fresh checkout has none yet.
+      - run: npx next typegen
       - run: npm run typecheck
       # The build needs no secrets: the database and email are only used when a form is sent.
       - run: npm run build
