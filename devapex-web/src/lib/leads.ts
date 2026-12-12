@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 import { db } from "./db";
+import { sendLeadAlert } from "./notify";
 
 const kenyanPhone = /^(?:\+?254|0)(?:7|1)\d{8}$/;
 
@@ -64,6 +65,8 @@ export async function submitLead(_prev: LeadFormState, formData: FormData): Prom
     console.error("Failed to save lead", err);
     return { status: "error", message: "Something went wrong on our side. Please try again, or contact us on WhatsApp.", values: raw };
   }
+
+  await sendLeadAlert(data);
 
   return { status: "success" };
 }
