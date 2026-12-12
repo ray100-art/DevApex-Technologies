@@ -494,7 +494,7 @@ export const caseStudies: CaseStudy[] = [
     links: [
       { label: "Live demo", href: "https://trainsmart-fronted.vercel.app" },
       { label: "API code", href: gh("trainsmart-backend") },
-      { label: "Web code", href: gh("trainsmart-fronted") },
+      { label: "Web code", href: gh("trainsmart-frontend") },
     ],
     image: { src: "/work/trainsmart.webp", alt: "TrainSMART public certificate verification page" },
   },
@@ -599,8 +599,8 @@ export const caseStudies: CaseStudy[] = [
     services: ["software-development", "creative-digital"],
     links: [
       { label: "Live store", href: "https://dripkenya.netlify.app" },
-      { label: "API code", href: gh("DRIP---ECOMMERCE-BACKEND") },
-      { label: "Storefront code", href: gh("DRIP--ECOMMERCE-FRONTED") },
+      { label: "API code", href: gh("drip-store-backend") },
+      { label: "Storefront code", href: gh("drip-store-frontend") },
     ],
     image: { src: "/work/drip.webp", alt: "DRIP online store home page with fashion, electronics and shoe categories" },
   },
